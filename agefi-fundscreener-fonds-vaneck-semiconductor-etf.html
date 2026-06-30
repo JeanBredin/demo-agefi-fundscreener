@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VanEck Semiconductor ETF — Fiche fonds | L'AGEFI × Fundscreener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e2001a;--yellow:#f6c544;--ink:#1c1c1c;--grey:#6b6f76;--grey-light:#9aa0a8;
+    --line:#e6e8eb;--rail-border:#eceef1;--pill-bg:#eef0f2;--premium:#f39200;
+    --fs-teal:#0bb8a6;--fs-teal-dark:#079184;--fs-deep:#0e2233;
+    --green:#138a4f;--green-bg:#e7f5ee;--rose:#d2122e;--rose-bg:#fdebee;
+    --serif:'PT Serif','Georgia',serif;
+    --sans:'Source Sans 3',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .rail{position:fixed;top:0;left:0;width:90px;height:100%;background:#fff;border-right:1px solid var(--rail-border);padding:14px 0;overflow-y:auto;z-index:50;}
+  .rail::-webkit-scrollbar{width:0;}
+  .rail a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;color:#33373d;font-size:10.5px;font-weight:600;text-align:center;line-height:1.15;}
+  .rail a:hover{color:var(--red);}
+  .rail a svg{width:22px;height:22px;stroke:#33373d;stroke-width:1.6;fill:none;}
+  .rail a:hover svg{stroke:var(--red);}
+  .shell{margin-left:90px;}
+  header.top{background:#fff;border-bottom:1px solid var(--line);}
+  .top .row{max-width:1280px;margin:0 auto;padding:20px 30px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;}
+  .search-box{display:flex;align-items:center;gap:9px;color:var(--grey);font-size:16px;}
+  .search-box svg{width:19px;height:19px;stroke:var(--ink);stroke-width:1.8;fill:none;}
+  .brand{font-weight:800;font-size:40px;letter-spacing:-1px;color:var(--red);text-align:center;}
+  .actions{display:flex;align-items:center;justify-content:flex-end;gap:20px;}
+  .sub-btn{background:var(--yellow);color:#1c1c1c;font-weight:700;font-size:15px;padding:11px 20px;border-radius:26px;display:inline-flex;align-items:center;gap:7px;}
+  .login{display:flex;align-items:center;gap:8px;font-size:15px;}
+  .login svg{width:26px;height:26px;stroke:var(--ink);stroke-width:1.6;fill:none;}
+  .section-label{text-align:center;color:var(--red);font-weight:700;font-size:21px;letter-spacing:2px;padding:26px 0 14px;}
+  nav.sub{border-bottom:1px solid var(--line);}
+  nav.sub .row{max-width:1180px;margin:0 auto;padding:0 30px;display:flex;justify-content:center;flex-wrap:wrap;gap:26px;}
+  nav.sub a{font-family:var(--serif);font-size:17px;color:#2a2a2a;padding:0 0 16px;position:relative;}
+  nav.sub a:hover,nav.sub a.active{color:var(--red);}
+  nav.sub a.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);}
+  .container{max-width:1180px;margin:0 auto;padding:0 30px;}
+  .crumb{font-size:14px;color:var(--grey);padding:22px 0 0;display:flex;align-items:center;flex-wrap:wrap;}
+  .crumb a:hover{color:var(--red);}.crumb .sep{margin:0 7px;color:var(--grey-light);}
+  .partner-flag{display:flex;align-items:center;gap:10px;margin:20px 0 12px;}
+  .partner-flag .bar{height:1px;background:var(--line);flex:1;}
+  .partner-flag .lab{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey-light);font-weight:700;}
+
+  /* FUND HEADER */
+  .fund-hd{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:24px;}
+  .fund-hd .band{background:linear-gradient(115deg,var(--fs-deep) 0%,#143a52 60%,#10564f 135%);color:#fff;padding:26px 30px;position:relative;overflow:hidden;}
+  .fund-hd .band:after{content:"";position:absolute;right:-40px;top:-50px;width:230px;height:230px;background:radial-gradient(circle,rgba(11,184,166,.3),transparent 70%);}
+  .fund-hd .cat{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#9fe9df;font-weight:700;margin-bottom:9px;position:relative;z-index:2;}
+  .fund-hd h1{font-family:var(--serif);font-size:32px;line-height:1.12;position:relative;z-index:2;margin-bottom:10px;}
+  .fund-hd .ids{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#c4d3dc;position:relative;z-index:2;}
+  .fund-hd .ids b{color:#fff;font-weight:700;}
+  .fund-hd .ids .badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:3px 10px;border-radius:20px;}
+  .fund-hd .keyrow{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;}
+  .fund-hd .keyrow .k{padding:16px 18px;border-right:1px solid var(--line);}
+  .fund-hd .keyrow .k:last-child{border-right:0;}
+  .fund-hd .keyrow .kk{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--grey);font-weight:600;margin-bottom:5px;}
+  .fund-hd .keyrow .vv{font-size:20px;font-weight:800;color:var(--fs-deep);font-variant-numeric:tabular-nums;line-height:1;}
+  .fund-hd .keyrow .vv.up{color:var(--green);}
+  .fund-hd .keyrow .vv .star{color:var(--premium);font-size:15px;}
+  .fund-hd .keyrow .sub{font-size:11.5px;color:var(--grey);margin-top:4px;}
+
+  .layout{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start;padding-bottom:40px;}
+  h2.sec{font-family:var(--serif);font-size:23px;color:#1c1c1c;display:flex;align-items:center;gap:11px;margin:8px 0 16px;}
+  h2.sec .dot{width:6px;height:22px;background:var(--fs-teal);border-radius:3px;}
+  .card{border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:30px;}
+
+  .desc{font-size:15px;color:#39414d;line-height:1.6;margin-bottom:30px;}
+
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:8px;}
+  .chart-head .legend{display:flex;gap:18px;font-size:12.5px;color:var(--grey);}
+  .chart-head .legend span{display:flex;align-items:center;gap:7px;}
+  .chart-head .legend i{width:14px;height:3px;border-radius:2px;display:inline-block;}
+  .chart-wrap svg{width:100%;height:auto;display:block;}
+  .ymark{font-size:10.5px;fill:var(--grey-light);}.xmark{font-size:11px;fill:var(--grey);}
+
+  /* perf table */
+  table.perf{width:100%;border-collapse:collapse;font-size:14px;}
+  table.perf th,table.perf td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;}
+  table.perf th:first-child,table.perf td:first-child{text-align:left;}
+  table.perf thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--grey);font-weight:700;}
+  table.perf td.lab{font-weight:600;color:#27313c;}
+  .up{color:var(--green);font-weight:700;}.down{color:var(--rose);font-weight:700;}
+
+  /* two-col facts */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;}
+  .facts .f{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .facts .f .l{color:var(--grey);}
+  .facts .f .v{font-weight:600;text-align:right;}
+
+  /* holdings / allocation bars */
+  .barrow{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);}
+  .barrow:last-child{border:0;}
+  .barrow .co{width:150px;font-weight:600;font-size:13.5px;flex-shrink:0;}
+  .barrow .barbg{flex:1;height:9px;background:#eef2f4;border-radius:6px;overflow:hidden;}
+  .barrow .barfill{height:100%;background:linear-gradient(90deg,var(--fs-teal),var(--fs-teal-dark));border-radius:6px;}
+  .barrow .pct{width:52px;text-align:right;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+
+  .sri-scale{display:flex;gap:5px;margin:10px 0 6px;}
+  .sri-scale span{flex:1;height:30px;border-radius:5px;background:#eef2f4;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#aab2bc;}
+  .sri-scale span.on{background:var(--fs-teal-dark);color:#fff;}
+  .risk-note{font-size:12.5px;color:var(--grey);}
+
+  .disclaimer{font-size:11.5px;color:var(--grey-light);margin:0 2px 30px;line-height:1.6;}
+
+  /* sidebar */
+  .fs-cta{background:linear-gradient(160deg,var(--fs-deep),#143a52);color:#fff;border-radius:12px;padding:22px;box-shadow:0 8px 24px rgba(14,34,51,.12);margin-bottom:24px;}
+  .fs-cta .pp{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#7fe3d8;font-weight:700;}
+  .fs-cta h3{font-family:var(--serif);font-size:19px;margin:7px 0 6px;color:#fff;}
+  .fs-cta p{font-size:13px;color:#c4d2dd;margin-bottom:14px;}
+  .fs-cta a.btn{display:block;text-align:center;background:var(--fs-teal);color:#04231f;font-weight:700;font-size:13.5px;padding:12px;border-radius:8px;margin-bottom:9px;}
+  .fs-cta a.btn:hover{background:#fff;}
+  .fs-cta a.ghost{display:block;text-align:center;border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:600;font-size:13px;padding:11px;border-radius:8px;}
+  .fs-cta a.ghost:hover{background:rgba(255,255,255,.1);}
+  aside .box{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:24px;}
+  aside .box h3{font-family:var(--serif);font-size:18px;margin-bottom:12px;}
+  aside .related a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  aside .related a:last-child{border:0;}aside .related a:hover{color:var(--red);}
+  aside .related .p{font-weight:700;color:var(--green);font-size:13px;font-variant-numeric:tabular-nums;flex-shrink:0;}
+
+  footer.site{background:#f4f5f7;border-top:1px solid var(--line);margin-top:10px;}
+  footer.site .cols{max-width:1180px;margin:0 auto;padding:36px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+  footer.site h4{font-family:var(--serif);font-size:18px;margin-bottom:12px;}
+  footer.site a{display:block;font-size:14px;color:#44474d;padding:5px 0;}footer.site a:hover{color:var(--red);}
+  .copyright{border-top:1px solid var(--line);font-size:12.5px;color:var(--grey);text-align:center;padding:16px;}
+  .copyright b{color:var(--fs-teal-dark);}
+
+  @media(max-width:1000px){.layout{grid-template-columns:1fr;}.fund-hd .keyrow{grid-template-columns:1fr 1fr 1fr;}.two{grid-template-columns:1fr;}.facts{grid-template-columns:1fr;}footer.site .cols{grid-template-columns:1fr 1fr;}}
+  @media(max-width:680px){.rail{display:none;}.shell{margin-left:0;}.top .row{grid-template-columns:auto 1fr;}.search-box{display:none;}.brand{font-size:30px;text-align:left;}.fund-hd h1{font-size:25px;}.fund-hd .keyrow{grid-template-columns:1fr 1fr;}.barrow .co{width:110px;}}
+</style>
+</head>
+<body>
+<div class="rail">
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></a>
+  <a href="agefi-fundscreener.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Accueil</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Asset mgmt</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Investisseurs</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg><span>Private Equity</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Finance ent.</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>Chaînes</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8"/></svg><span>ETF Live</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 5 9-5"/></svg><span>Newsletters</span></a>
+</div>
+<div class="shell">
+  <header class="top"><div class="row">
+    <div class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Recherche</div>
+    <div class="brand">L'AGEFI</div>
+    <div class="actions">
+      <a href="#" class="sub-btn">S'abonner ›</a>
+      <a href="#" class="login"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Connexion</a>
+    </div>
+  </div></header>
+  <div class="section-label">PATRIMOINE</div>
+  <nav class="sub"><div class="row">
+    <a href="#">A la une</a><a href="#">Assurance-vie</a><a href="#">Juridique</a><a href="#">Prévoyance</a>
+    <a href="#">Immobilier</a><a href="#" class="active">Fonds</a><a href="#">Les métiers</a>
+    <a href="#">Patrimoine Online</a><a href="#">Magazine</a><a href="#">ETF Live</a><a href="#">Emploi</a>
+  </div></nav>
+
+  <div class="container">
+    <div class="crumb">
+      <a href="agefi-fundscreener.html">Accueil</a><span class="sep">›</span>
+      <a href="agefi-fundscreener.html">Fonds</a><span class="sep">›</span>
+      <a href="agefi-fundscreener-thematiques.html">Thématiques</a><span class="sep">›</span>
+      <a href="agefi-fundscreener-thematique-ia.html">Intelligence artificielle</a><span class="sep">›</span>
+      <a href="agefi-fundscreener-ia-semi-conducteurs.html">Semi-conducteurs</a><span class="sep">›</span>
+      <span style="color:var(--ink)">VanEck Semiconductor ETF</span>
+    </div>
+
+    <div class="partner-flag"><span class="lab">Fiche fonds · Contenu partenaire Fundscreener</span><span class="bar"></span></div>
+
+    <!-- FUND HEADER -->
+    <div class="fund-hd">
+      <div class="band">
+        <div class="cat">ETF · Actions secteur Semi-conducteurs · 🔩 IA</div>
+        <h1>VanEck Semiconductor ETF</h1>
+        <div class="ids">
+          <span class="badge">ISIN <b>IE000Y77LGG9</b></span>
+          <span>Société de gestion <b>VanEck</b></span>
+          <span>Indice <b>MarketVector US Listed Semiconductor 25</b></span>
+          <span>Devise <b>USD</b></span>
+        </div>
+      </div>
+      <div class="keyrow">
+        <div class="k"><div class="kk">Perf. 1 an</div><div class="vv up">+44,1 %</div><div class="sub">YTD +28,6 %</div></div>
+        <div class="k"><div class="kk">Perf. 3 ans ann.</div><div class="vv up">+26,5 %</div><div class="sub">vol. 24,8 %</div></div>
+        <div class="k"><div class="kk">Frais courants</div><div class="vv">0,35 %</div><div class="sub">TER annuel</div></div>
+        <div class="k"><div class="kk">SRI</div><div class="vv">7<span style="font-size:13px;color:var(--grey)">/7</span></div><div class="sub">risque élevé</div></div>
+        <div class="k"><div class="kk">Note Fundscreener</div><div class="vv"><span class="star">★★★★★</span></div><div class="sub">5 / 5</div></div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <main>
+        <p class="desc">Le <b>VanEck Semiconductor ETF</b> réplique l'indice MarketVector US Listed Semiconductor 25, qui regroupe les 25 plus grandes sociétés de semi-conducteurs cotées aux États-Unis. Très exposé aux leaders de l'IA générative (Nvidia, Broadcom, AMD), il offre une exposition concentrée et liquide au cœur matériel de la thématique IA, à frais réduits. Réplication physique, capitalisant.</p>
+
+        <!-- PERF CHART -->
+        <div class="card">
+          <div class="chart-head">
+            <h2 class="sec" style="margin:0;"><span class="dot"></span>Évolution sur 1 an</h2>
+            <div class="legend">
+              <span><i style="background:#0bb8a6;"></i>VanEck Semiconductor ETF</span>
+              <span><i style="background:#9aa0a8;"></i>Indice de référence</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 720 240" preserveAspectRatio="none">
+              <line x1="40" y1="20" x2="710" y2="20" stroke="#eef2f4"/><line x1="40" y1="70" x2="710" y2="70" stroke="#eef2f4"/>
+              <line x1="40" y1="120" x2="710" y2="120" stroke="#eef2f4"/><line x1="40" y1="170" x2="710" y2="170" stroke="#eef2f4"/>
+              <line x1="40" y1="210" x2="710" y2="210" stroke="#e6e8eb"/>
+              <text class="ymark" x="0" y="24">+50%</text><text class="ymark" x="0" y="74">+33%</text>
+              <text class="ymark" x="0" y="124">+16%</text><text class="ymark" x="6" y="174">0%</text><text class="ymark" x="6" y="214">-16%</text>
+              <polyline fill="none" stroke="#9aa0a8" stroke-width="2.4" stroke-linejoin="round"
+                points="40,176 95,164 152,182 208,150 265,156 322,132 378,140 435,104 492,116 548,86 605,96 662,66 710,58"/>
+              <polyline fill="none" stroke="#0bb8a6" stroke-width="3" stroke-linejoin="round"
+                points="40,176 95,150 152,170 208,120 265,130 322,90 378,106 435,60 492,74 548,40 605,54 662,28 710,22"/>
+              <text class="xmark" x="36" y="232">Juil. 25</text><text class="xmark" x="300" y="232">Déc. 25</text>
+              <text class="xmark" x="540" y="232">Mars 26</text><text class="xmark" x="660" y="232">Juin 26</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- PERF TABLE -->
+        <h2 class="sec"><span class="dot"></span>Performances par période</h2>
+        <div class="card" style="padding:8px 22px;">
+          <table class="perf">
+            <thead><tr><th>Période</th><th>1 mois</th><th>3 mois</th><th>YTD</th><th>1 an</th><th>3 ans ann.</th><th>5 ans ann.</th></tr></thead>
+            <tbody>
+              <tr><td class="lab">VanEck Semiconductor ETF</td><td class="up">+5,2 %</td><td class="up">+11,8 %</td><td class="up">+28,6 %</td><td class="up">+44,1 %</td><td class="up">+26,5 %</td><td class="up">+31,2 %</td></tr>
+              <tr><td class="lab">Indice de référence</td><td class="up">+5,0 %</td><td class="up">+11,4 %</td><td class="up">+27,9 %</td><td class="up">+43,2 %</td><td class="up">+25,8 %</td><td class="up">+30,5 %</td></tr>
+              <tr><td class="lab">Catégorie (moy. Semi-cond.)</td><td class="up">+3,9 %</td><td class="up">+8,7 %</td><td class="up">+24,0 %</td><td class="up">+33,8 %</td><td class="up">+19,1 %</td><td class="up">+22,4 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="disclaimer">Performances nettes de frais courants, en devise du fonds (USD), au 30/06/2026. Source : Fundscreener (données fictives à titre d'illustration). Les performances passées ne préjugent pas des performances futures.</p>
+
+        <!-- TWO COLS: holdings + allocation -->
+        <div class="two">
+          <div>
+            <h2 class="sec"><span class="dot"></span>Principales lignes</h2>
+            <div class="card">
+              <div class="barrow"><span class="co">Nvidia</span><div class="barbg"><div class="barfill" style="width:100%"></div></div><span class="pct">19,8 %</span></div>
+              <div class="barrow"><span class="co">Broadcom</span><div class="barbg"><div class="barfill" style="width:64%"></div></div><span class="pct">12,7 %</span></div>
+              <div class="barrow"><span class="co">TSMC (ADR)</span><div class="barbg"><div class="barfill" style="width:52%"></div></div><span class="pct">10,3 %</span></div>
+              <div class="barrow"><span class="co">AMD</span><div class="barbg"><div class="barfill" style="width:38%"></div></div><span class="pct">7,5 %</span></div>
+              <div class="barrow"><span class="co">Qualcomm</span><div class="barbg"><div class="barfill" style="width:25%"></div></div><span class="pct">4,9 %</span></div>
+              <div class="barrow"><span class="co">Texas Instruments</span><div class="barbg"><div class="barfill" style="width:22%"></div></div><span class="pct">4,3 %</span></div>
+              <div class="barrow"><span class="co">Applied Materials</span><div class="barbg"><div class="barfill" style="width:20%"></div></div><span class="pct">4,0 %</span></div>
+            </div>
+          </div>
+          <div>
+            <h2 class="sec"><span class="dot"></span>Répartition géographique</h2>
+            <div class="card">
+              <div class="barrow"><span class="co">États-Unis</span><div class="barbg"><div class="barfill" style="width:100%"></div></div><span class="pct">72,4 %</span></div>
+              <div class="barrow"><span class="co">Taïwan</span><div class="barbg"><div class="barfill" style="width:16%"></div></div><span class="pct">11,6 %</span></div>
+              <div class="barrow"><span class="co">Pays-Bas</span><div class="barbg"><div class="barfill" style="width:11%"></div></div><span class="pct">8,1 %</span></div>
+              <div class="barrow"><span class="co">Royaume-Uni</span><div class="barbg"><div class="barfill" style="width:6%"></div></div><span class="pct">4,2 %</span></div>
+              <div class="barrow"><span class="co">Autres</span><div class="barbg"><div class="barfill" style="width:5%"></div></div><span class="pct">3,7 %</span></div>
+              <p class="risk-note" style="margin-top:12px;">25 lignes · concentration top 10 : <b>71 %</b></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHARACTERISTICS -->
+        <h2 class="sec"><span class="dot"></span>Caractéristiques du fonds</h2>
+        <div class="card">
+          <div class="facts">
+            <div class="f"><span class="l">Catégorie</span><span class="v">Actions secteur — Semi-conducteurs</span></div>
+            <div class="f"><span class="l">Encours (AUM)</span><span class="v">2,8 Md€</span></div>
+            <div class="f"><span class="l">Date de création</span><span class="v">25/11/2020</span></div>
+            <div class="f"><span class="l">Domiciliation</span><span class="v">Irlande</span></div>
+            <div class="f"><span class="l">Réplication</span><span class="v">Physique (complète)</span></div>
+            <div class="f"><span class="l">Affectation des revenus</span><span class="v">Capitalisation</span></div>
+            <div class="f"><span class="l">Frais courants (TER)</span><span class="v">0,35 %</span></div>
+            <div class="f"><span class="l">Éligibilité PEA</span><span class="v">Non</span></div>
+            <div class="f"><span class="l">Éligibilité assurance-vie</span><span class="v">Selon contrat / CTO</span></div>
+            <div class="f"><span class="l">Classification SFDR</span><span class="v">Article 6</span></div>
+          </div>
+        </div>
+
+        <!-- RISK -->
+        <h2 class="sec"><span class="dot"></span>Indicateur de risque (SRI)</h2>
+        <div class="card">
+          <div class="sri-scale">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="on">7</span>
+          </div>
+          <p class="risk-note">Risque le plus élevé (7/7). Fonds actions sectoriel très concentré, fortement exposé au cycle des semi-conducteurs et au risque de change USD. Horizon de placement recommandé : <b>5 ans et plus</b>. Risque de perte en capital.</p>
+        </div>
+
+        <p class="disclaimer">Fiche établie par Fundscreener à partir de données publiques, présentée à titre informatif. Ne constitue pas un conseil en investissement ni une recommandation d'achat. Données fictives utilisées à des fins d'illustration de la maquette. Document non contractuel — se reporter au DIC et au prospectus du fonds avant toute décision.</p>
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside>
+        <div class="fs-cta">
+          <div class="pp">Powered by Fundscreener</div>
+          <h3>Aller plus loin sur ce fonds</h3>
+          <p>Historique complet, comparaison avec ses pairs, alertes de performance et documents réglementaires.</p>
+          <a class="btn" href="https://www.fundscreener.app" target="_blank">Voir la fiche complète →</a>
+          <a class="ghost" href="https://www.fundscreener.app" target="_blank">Comparer avec un autre fonds</a>
+        </div>
+
+        <div class="box">
+          <h3>Fonds similaires</h3>
+          <div class="related">
+            <a href="https://www.fundscreener.app" target="_blank"><span>Amundi MSCI Semicond. ETF</span><span class="p">+40,2 %</span></a>
+            <a href="https://www.fundscreener.app" target="_blank"><span>iShares Semiconductor</span><span class="p">+39,4 %</span></a>
+            <a href="https://www.fundscreener.app" target="_blank"><span>Atlas Silicon Leaders</span><span class="p">+38,0 %</span></a>
+            <a href="https://www.fundscreener.app" target="_blank"><span>Castellane Semi-cond.</span><span class="p">+36,0 %</span></a>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Cette fiche fait partie de</h3>
+          <div class="related">
+            <a href="agefi-fundscreener-ia-semi-conducteurs.html"><span>🔩 Semi-conducteurs</span><span class="p">+33,8 %</span></a>
+            <a href="agefi-fundscreener-thematique-ia.html"><span>🤖 Intelligence artificielle</span><span class="p">+28,4 %</span></a>
+            <a href="agefi-fundscreener-thematiques.html"><span>📂 Toutes les thématiques</span><span class="p">›</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site">
+    <div class="cols">
+      <div><h4>Thématiques Fundscreener</h4>
+        <a href="agefi-fundscreener-thematique-ia.html">Intelligence artificielle</a><a href="agefi-fundscreener-ia-semi-conducteurs.html">Semi-conducteurs</a><a href="agefi-fundscreener-thematiques.html">Toutes les thématiques</a><a href="https://www.fundscreener.app" target="_blank">Découvrir Fundscreener</a></div>
+      <div><h4>Nos sites</h4>
+        <a href="#">L'AGEFI</a><a href="#">L'AGEFI Asset Management</a><a href="#">L'AGEFI Patrimoine</a><a href="#">L'AGEFI Private Equity</a></div>
+      <div><h4>L'AGEFI</h4>
+        <a href="#">Événements</a><a href="#">Prix &amp; classements</a><a href="#">La rédaction</a><a href="#">Podcasts</a></div>
+      <div><h4>Abonnement</h4>
+        <a href="#">Abonnez-vous</a><a href="#">Aide</a><a href="https://www.fundscreener.app" target="_blank">Découvrir Fundscreener</a></div>
+    </div>
+    <div class="copyright">© 2026 L'AGEFI — Tous droits réservés · Fiche fonds en partenariat avec <b>Fundscreener</b> · Données fictives</div>
+  </footer>
+</div>
+</body>
+</html>

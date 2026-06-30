@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thématique Intelligence artificielle — Patrimoine | L'AGEFI × Fundscreener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#e2001a;--yellow:#f6c544;--ink:#1c1c1c;--grey:#6b6f76;--grey-light:#9aa0a8;
+    --line:#e6e8eb;--rail-border:#eceef1;--pill-bg:#eef0f2;--premium:#f39200;
+    --fs-teal:#0bb8a6;--fs-teal-dark:#079184;--fs-deep:#0e2233;
+    --green:#138a4f;--green-bg:#e7f5ee;--rose:#d2122e;--rose-bg:#fdebee;
+    --serif:'PT Serif','Georgia',serif;
+    --sans:'Source Sans 3',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}img{max-width:100%;display:block;}
+
+  /* rail */
+  .rail{position:fixed;top:0;left:0;width:90px;height:100%;background:#fff;border-right:1px solid var(--rail-border);padding:14px 0;overflow-y:auto;z-index:50;}
+  .rail::-webkit-scrollbar{width:0;}
+  .rail a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px;color:#33373d;font-size:10.5px;font-weight:600;text-align:center;line-height:1.15;}
+  .rail a:hover{color:var(--red);}
+  .rail a svg{width:22px;height:22px;stroke:#33373d;stroke-width:1.6;fill:none;}
+  .rail a:hover svg{stroke:var(--red);}
+  .shell{margin-left:90px;}
+
+  /* header */
+  header.top{background:#fff;border-bottom:1px solid var(--line);}
+  .top .row{max-width:1280px;margin:0 auto;padding:20px 30px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;}
+  .search-box{display:flex;align-items:center;gap:9px;color:var(--grey);font-size:16px;}
+  .search-box svg{width:19px;height:19px;stroke:var(--ink);stroke-width:1.8;fill:none;}
+  .brand{font-weight:800;font-size:40px;letter-spacing:-1px;color:var(--red);text-align:center;}
+  .actions{display:flex;align-items:center;justify-content:flex-end;gap:20px;}
+  .sub-btn{background:var(--yellow);color:#1c1c1c;font-weight:700;font-size:15px;padding:11px 20px;border-radius:26px;display:inline-flex;align-items:center;gap:7px;}
+  .login{display:flex;align-items:center;gap:8px;font-size:15px;}
+  .login svg{width:26px;height:26px;stroke:var(--ink);stroke-width:1.6;fill:none;}
+  .section-label{text-align:center;color:var(--red);font-weight:700;font-size:21px;letter-spacing:2px;padding:26px 0 14px;}
+  nav.sub{border-bottom:1px solid var(--line);}
+  nav.sub .row{max-width:1180px;margin:0 auto;padding:0 30px;display:flex;justify-content:center;flex-wrap:wrap;gap:26px;}
+  nav.sub a{font-family:var(--serif);font-size:17px;color:#2a2a2a;padding:0 0 16px;position:relative;}
+  nav.sub a:hover,nav.sub a.active{color:var(--red);}
+  nav.sub a.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);}
+
+  .container{max-width:1180px;margin:0 auto;padding:0 30px;}
+  .crumb{font-size:14px;color:var(--grey);padding:22px 0 0;}
+  .crumb a:hover{color:var(--red);}
+  .crumb .sep{margin:0 7px;color:var(--grey-light);}
+
+  /* partner flag */
+  .partner-flag{display:flex;align-items:center;gap:10px;margin:20px 0 12px;}
+  .partner-flag .bar{height:1px;background:var(--line);flex:1;}
+  .partner-flag .lab{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--grey-light);font-weight:700;}
+
+  /* HERO */
+  .hero{border-radius:16px;overflow:hidden;background:linear-gradient(115deg,var(--fs-deep) 0%,#143a52 55%,#10564f 130%);color:#fff;padding:34px 36px;position:relative;margin-bottom:14px;}
+  .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:260px;height:260px;background:radial-gradient(circle,rgba(11,184,166,.35),transparent 70%);}
+  .hero .fs-tag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 13px;border-radius:30px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9fe9df;font-weight:700;margin-bottom:16px;}
+  .hero .fs-tag .m{width:18px;height:18px;border-radius:5px;background:var(--fs-teal);display:flex;align-items:center;justify-content:center;}
+  .hero .fs-tag .m svg{width:11px;height:11px;}
+  .hero h1{font-family:var(--serif);font-size:40px;line-height:1.1;margin-bottom:12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .hero h1 .emo{font-size:40px;}
+  .hero p.lead{font-size:16px;color:#cfdce4;max-width:680px;line-height:1.6;position:relative;z-index:2;}
+  .hero .cta-row{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2;}
+  .hero a.primary{background:var(--fs-teal);color:#04231f;font-weight:700;font-size:14.5px;padding:13px 24px;border-radius:9px;display:inline-flex;align-items:center;gap:8px;}
+  .hero a.primary:hover{background:#fff;}
+  .hero a.ghost{border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:600;font-size:14.5px;padding:13px 22px;border-radius:9px;}
+  .hero a.ghost:hover{background:rgba(255,255,255,.1);}
+
+  /* STAT STRIP */
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;}
+  .stat .k{font-size:12px;color:var(--grey);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:7px;}
+  .stat .v{font-size:27px;font-weight:800;color:var(--fs-deep);font-variant-numeric:tabular-nums;line-height:1;}
+  .stat .v.up{color:var(--green);}
+  .stat .sub{font-size:12px;color:var(--grey);margin-top:5px;}
+
+  .layout{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start;padding-bottom:40px;}
+  h2.sec{font-family:var(--serif);font-size:24px;color:#1c1c1c;display:flex;align-items:center;gap:11px;margin:6px 0 16px;}
+  h2.sec .dot{width:6px;height:23px;background:var(--fs-teal);border-radius:3px;}
+  .sec-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:6px 0 16px;}
+  .sec-row h2.sec{margin:0;}
+  .sec-row .more{font-size:13.5px;color:var(--fs-teal-dark);font-weight:700;}
+  .sec-row .more:hover{text-decoration:underline;}
+
+  /* PERF CHART */
+  .chart-card{border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:34px;}
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:8px;}
+  .chart-head .legend{display:flex;gap:18px;font-size:12.5px;color:var(--grey);}
+  .chart-head .legend span{display:flex;align-items:center;gap:7px;}
+  .chart-head .legend i{width:14px;height:3px;border-radius:2px;display:inline-block;}
+  .chart-wrap{position:relative;}
+  .chart-wrap svg{width:100%;height:auto;display:block;}
+  .ymark{font-size:10.5px;fill:var(--grey-light);}
+  .xmark{font-size:11px;fill:var(--grey);}
+
+  /* FUND TABLE */
+  .ftable{width:100%;border-collapse:collapse;font-size:14px;}
+  .ftable thead th{text-align:right;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--grey);font-weight:700;padding:10px 12px;border-bottom:2px solid var(--line);cursor:pointer;white-space:nowrap;}
+  .ftable thead th:first-child{text-align:left;}
+  .ftable thead th .arr{color:var(--grey-light);font-size:9px;margin-left:3px;}
+  .ftable tbody td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;}
+  .ftable tbody tr{cursor:pointer;transition:.1s;}
+  .ftable tbody tr:hover{background:#f6fafb;}
+  .ftable .fname{text-align:left;}
+  .ftable .fname .n{font-weight:700;font-size:14.5px;}
+  .ftable .fname .h{font-size:12px;color:var(--grey);}
+  .ftable .isin{font-size:11px;color:var(--grey-light);font-family:var(--sans);}
+  .perfc{font-weight:700;}
+  .perfc.up{color:var(--green);}
+  .perfc.down{color:var(--rose);}
+  .sri{display:inline-block;background:var(--pill-bg);color:#3a3f47;font-weight:700;font-size:12px;padding:3px 9px;border-radius:6px;min-width:30px;}
+  .star{color:var(--premium);font-size:13px;letter-spacing:1px;}
+  .chk{display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+  .chk.yes{background:var(--green-bg);color:var(--green);}
+  .chk.no{background:var(--rose-bg);color:var(--rose);}
+  .chk.neu{background:#eef2f4;color:#aab2bc;}
+  .table-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:10px;}
+  .table-scroll{overflow-x:auto;}
+  .table-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#f6fafb;flex-wrap:wrap;gap:10px;}
+  .table-foot .note{font-size:12.5px;color:var(--grey);}
+  .table-foot a{background:var(--fs-teal-dark);color:#fff;font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:8px;display:inline-flex;align-items:center;gap:7px;}
+  .table-foot a:hover{background:var(--fs-deep);}
+  .disclaimer{font-size:11.5px;color:var(--grey-light);margin:0 2px 36px;line-height:1.6;}
+
+  /* SUB SEGMENTS */
+  .seg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px;}
+  .seg{border:1px solid var(--line);border-radius:12px;padding:18px;cursor:pointer;transition:.15s;}
+  .seg:hover{border-color:var(--fs-teal);box-shadow:0 6px 18px rgba(11,184,166,.14);transform:translateY(-2px);}
+  .seg .ic{font-size:22px;margin-bottom:9px;}
+  .seg h4{font-family:var(--serif);font-size:16px;margin-bottom:4px;}
+  .seg .d{font-size:12.5px;color:var(--grey);line-height:1.45;margin-bottom:9px;}
+  .seg .meta{font-size:12.5px;color:var(--grey);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px;}
+  .seg .meta b{color:var(--green);}
+
+  /* HOLDINGS */
+  .hold-card{border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:34px;}
+  .hold-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);}
+  .hold-row:last-child{border:0;}
+  .hold-row .co{width:160px;font-weight:600;font-size:14px;flex-shrink:0;}
+  .hold-row .barbg{flex:1;height:9px;background:#eef2f4;border-radius:6px;overflow:hidden;}
+  .hold-row .barfill{height:100%;background:linear-gradient(90deg,var(--fs-teal),var(--fs-teal-dark));border-radius:6px;}
+  .hold-row .pct{width:54px;text-align:right;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;}
+
+  /* ARTICLES */
+  .news{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:30px;}
+  .news a{border:1px solid var(--line);border-radius:12px;padding:18px;display:block;transition:.15s;}
+  .news a:hover{border-color:var(--red);}
+  .news .pill{display:inline-block;background:var(--pill-bg);color:#54585f;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:13px;margin-bottom:9px;}
+  .news h4{font-family:var(--serif);font-size:17px;line-height:1.3;color:#1c1c1c;}
+  .news a:hover h4{color:var(--red);}
+  .news .date{font-size:12px;color:var(--grey);margin-top:8px;}
+
+  /* sidebar */
+  aside .box{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:24px;}
+  aside .box h3{font-family:var(--serif);font-size:18px;margin-bottom:12px;}
+  aside .related a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  aside .related a:last-child{border:0;}
+  aside .related a:hover{color:var(--red);}
+  aside .related .p{font-weight:700;color:var(--green);font-size:13px;font-variant-numeric:tabular-nums;flex-shrink:0;}
+  .fs-widget{background:linear-gradient(160deg,var(--fs-deep),#143a52);color:#fff;border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(14,34,51,.12);margin-bottom:24px;}
+  .fs-widget .pp{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#7fe3d8;font-weight:700;}
+  .fs-widget h3{font-family:var(--serif);font-size:19px;margin:7px 0 6px;color:#fff;}
+  .fs-widget p{font-size:13px;color:#c4d2dd;margin-bottom:14px;}
+  .fs-widget a.btn{display:block;text-align:center;background:var(--fs-teal);color:#04231f;font-weight:700;font-size:13.5px;padding:12px;border-radius:8px;}
+  .fs-widget a.btn:hover{background:#fff;}
+
+  /* footer */
+  footer.site{background:#f4f5f7;border-top:1px solid var(--line);margin-top:10px;}
+  footer.site .cols{max-width:1180px;margin:0 auto;padding:36px 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;}
+  footer.site h4{font-family:var(--serif);font-size:18px;margin-bottom:12px;}
+  footer.site a{display:block;font-size:14px;color:#44474d;padding:5px 0;}
+  footer.site a:hover{color:var(--red);}
+  .copyright{border-top:1px solid var(--line);font-size:12.5px;color:var(--grey);text-align:center;padding:16px;}
+  .copyright b{color:var(--fs-teal-dark);}
+
+  @media(max-width:1000px){
+    .layout{grid-template-columns:1fr;}.stat-strip{grid-template-columns:1fr 1fr;}
+    .seg-grid{grid-template-columns:1fr;}.news{grid-template-columns:1fr;}
+    footer.site .cols{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:680px){
+    .rail{display:none;}.shell{margin-left:0;}
+    .top .row{grid-template-columns:auto 1fr;}.search-box{display:none;}.brand{font-size:30px;text-align:left;}
+    .hero h1{font-size:30px;}.stat-strip{grid-template-columns:1fr 1fr;}
+    .hold-row .co{width:110px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- LEFT RAIL -->
+<div class="rail">
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Accueil</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Asset mgmt</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><span>Investisseurs</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg><span>Private Equity</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>Finance ent.</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>Chaînes</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8"/></svg><span>ETF Live</span></a>
+  <a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 5 9-5"/></svg><span>Newsletters</span></a>
+</div>
+
+<div class="shell">
+  <!-- HEADER -->
+  <header class="top"><div class="row">
+    <div class="search-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Recherche</div>
+    <div class="brand">L'AGEFI</div>
+    <div class="actions">
+      <a href="#" class="sub-btn">S'abonner ›</a>
+      <a href="#" class="login"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Connexion</a>
+    </div>
+  </div></header>
+
+  <div class="section-label">PATRIMOINE</div>
+  <nav class="sub"><div class="row">
+    <a href="#">A la une</a><a href="#">Assurance-vie</a><a href="#">Juridique</a><a href="#">Prévoyance</a>
+    <a href="#">Immobilier</a><a href="#" class="active">Fonds</a><a href="#">Les métiers</a>
+    <a href="#">Patrimoine Online</a><a href="#">Magazine</a><a href="#">ETF Live</a><a href="#">Emploi</a>
+  </div></nav>
+
+  <div class="container">
+    <div class="crumb">
+      <a href="agefi-fundscreener.html">Accueil</a><span class="sep">›</span>
+      <a href="agefi-fundscreener.html">Patrimoine</a><span class="sep">›</span>
+      <a href="agefi-fundscreener.html">Fonds</a><span class="sep">›</span>
+      <a href="agefi-fundscreener-thematiques.html">Thématiques</a><span class="sep">›</span>
+      <span style="color:var(--ink)">Intelligence artificielle</span>
+    </div>
+
+    <div class="partner-flag"><span class="lab">Contenu partenaire · Fundscreener</span><span class="bar"></span></div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <span class="fs-tag"><span class="m"><svg viewBox="0 0 24 24" fill="none"><path d="M3 13l4-4 4 3 5-6 5 5" stroke="#04231f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Thématique Fundscreener</span>
+      <h1><span class="emo">🤖</span>Intelligence artificielle</h1>
+      <p class="lead">Les fonds exposés à la chaîne de valeur de l'IA : semi-conducteurs, infrastructures cloud, logiciels et applications. Une sélection de fonds de la catégorie « Technology Sector Equity » distribués en France, suivie et notée en continu par Fundscreener.</p>
+      <div class="cta-row">
+        <a href="https://www.fundscreener.app" target="_blank" class="primary">Voir tous les fonds sur Fundscreener →</a>
+        <a href="https://www.fundscreener.app" target="_blank" class="ghost">Créer une alerte sur cette thématique</a>
+      </div>
+    </div>
+
+    <!-- STAT STRIP -->
+    <div class="stat-strip">
+      <div class="stat"><div class="k">Perf. moyenne YTD</div><div class="v up">+26,4 %</div><div class="sub">médiane +29,3 %</div></div>
+      <div class="stat"><div class="k">Fonds suivis</div><div class="v">11</div><div class="sub">catégorie Technology Sector Equity</div></div>
+      <div class="stat"><div class="k">Encours cumulés</div><div class="v">13,8 Md€</div><div class="sub">de 34 M€ à 8,0 Md€</div></div>
+      <div class="stat"><div class="k">SRI moyen</div><div class="v">4,5<span style="font-size:14px;color:var(--grey)">/7</span></div><div class="sub">de 3 à 6</div></div>
+    </div>
+
+    <div class="layout">
+      <!-- MAIN -->
+      <main>
+
+        <!-- PERF CHART -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <h2 class="sec"><span class="dot"></span>Performance de la thématique</h2>
+            <div class="legend">
+              <span><i style="background:#0bb8a6;"></i>Moyenne IA</span>
+              <span><i style="background:#9aa0a8;"></i>MSCI World</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg viewBox="0 0 720 240" preserveAspectRatio="none" aria-label="Graphique de performance">
+              <!-- gridlines -->
+              <line x1="40" y1="20" x2="710" y2="20" stroke="#eef2f4"/>
+              <line x1="40" y1="70" x2="710" y2="70" stroke="#eef2f4"/>
+              <line x1="40" y1="120" x2="710" y2="120" stroke="#eef2f4"/>
+              <line x1="40" y1="170" x2="710" y2="170" stroke="#eef2f4"/>
+              <line x1="40" y1="210" x2="710" y2="210" stroke="#e6e8eb"/>
+              <text class="ymark" x="0" y="24">+30%</text>
+              <text class="ymark" x="0" y="74">+20%</text>
+              <text class="ymark" x="0" y="124">+10%</text>
+              <text class="ymark" x="0" y="174">0%</text>
+              <text class="ymark" x="6" y="214">-10%</text>
+              <!-- benchmark (grey) -->
+              <polyline fill="none" stroke="#9aa0a8" stroke-width="2.4" stroke-linejoin="round"
+                points="40,172 95,168 152,176 208,160 265,158 322,150 378,156 435,142 492,138 548,130 605,128 662,118 710,112"/>
+              <!-- IA theme (teal) with area -->
+              <polyline fill="none" stroke="#0bb8a6" stroke-width="3" stroke-linejoin="round"
+                points="40,172 95,160 152,165 208,138 265,142 322,118 378,128 435,96 492,104 548,74 605,82 662,52 710,40"/>
+              <text class="xmark" x="36" y="232">Juil. 25</text>
+              <text class="xmark" x="300" y="232">Déc. 25</text>
+              <text class="xmark" x="540" y="232">Mars 26</text>
+              <text class="xmark" x="660" y="232">Juin 26</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- FUND TABLE -->
+        <div class="sec-row">
+          <h2 class="sec"><span class="dot"></span>Les fonds de la thématique</h2>
+          <a href="https://www.fundscreener.app" target="_blank" class="more">Comparateur complet →</a>
+        </div>
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="ftable" id="ftable">
+              <thead><tr>
+                <th onclick="sortT('name')">Fonds</th>
+                <th onclick="sortT('sri')">SRI <span class="arr">▾</span></th>
+                <th>UCITS</th>
+                <th>PEA</th>
+                <th onclick="sortT('aum')">AUM <span class="arr">▾</span></th>
+                <th>Dev.</th>
+                <th onclick="sortT('ytd')">YTD <span class="arr">▾</span></th>
+              </tr></thead>
+              <tbody id="ftbody"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span class="note">11 fonds · catégorie « Technology Sector Equity » · données Fundscreener</span>
+            <a href="https://www.fundscreener.app" target="_blank">Voir tous les fonds &amp; filtrer →</a>
+          </div>
+        </div>
+        <p class="disclaimer">Classement et notation établis par Fundscreener à partir de données publiques. À titre informatif uniquement — ne constitue pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures. Risque de perte en capital.</p>
+
+        <!-- SUB SEGMENTS -->
+        <h2 class="sec"><span class="dot"></span>Explorer par sous-segment</h2>
+        <div class="seg-grid">
+          <div class="seg" onclick="window.location.href='agefi-fundscreener-ia-semi-conducteurs.html'"><div class="ic">🔩</div><h4>Semi-conducteurs</h4><div class="d">Concepteurs de puces et équipementiers au cœur de l'IA générative.</div><div class="meta"><span>12 fonds</span><b>+33,8 %</b></div></div>
+          <div class="seg" onclick="goFS()"><div class="ic">☁️</div><h4>Infrastructure &amp; cloud</h4><div class="d">Data centers, hyperscalers et fournisseurs d'énergie associés.</div><div class="meta"><span>9 fonds</span><b>+24,6 %</b></div></div>
+          <div class="seg" onclick="goFS()"><div class="ic">💻</div><h4>Logiciels &amp; applications</h4><div class="d">Éditeurs intégrant l'IA dans leurs produits et SaaS verticaux.</div><div class="meta"><span>15 fonds</span><b>+22,1 %</b></div></div>
+          <div class="seg" onclick="goFS()"><div class="ic">🤖</div><h4>Robotique &amp; automatisation</h4><div class="d">Robotique industrielle, vision et systèmes autonomes.</div><div class="meta"><span>8 fonds</span><b>+18,9 %</b></div></div>
+          <div class="seg" onclick="goFS()"><div class="ic">🔋</div><h4>ETF IA passifs</h4><div class="d">Réplication d'indices IA, frais réduits, éligibles assurance-vie.</div><div class="meta"><span>6 fonds</span><b>+26,7 %</b></div></div>
+          <div class="seg" onclick="goFS()"><div class="ic">🌐</div><h4>IA &amp; thématiques mixtes</h4><div class="d">Fonds megatrends combinant IA, cybersécurité et digital.</div><div class="meta"><span>11 fonds</span><b>+19,3 %</b></div></div>
+        </div>
+
+        <!-- COMMON HOLDINGS -->
+        <h2 class="sec"><span class="dot"></span>Valeurs les plus représentées</h2>
+        <div class="hold-card">
+          <div class="hold-row"><span class="co">Nvidia</span><div class="barbg"><div class="barfill" style="width:92%"></div></div><span class="pct">8,4 %</span></div>
+          <div class="hold-row"><span class="co">Microsoft</span><div class="barbg"><div class="barfill" style="width:78%"></div></div><span class="pct">7,1 %</span></div>
+          <div class="hold-row"><span class="co">TSMC</span><div class="barbg"><div class="barfill" style="width:61%"></div></div><span class="pct">5,5 %</span></div>
+          <div class="hold-row"><span class="co">Alphabet</span><div class="barbg"><div class="barfill" style="width:54%"></div></div><span class="pct">4,9 %</span></div>
+          <div class="hold-row"><span class="co">Broadcom</span><div class="barbg"><div class="barfill" style="width:47%"></div></div><span class="pct">4,2 %</span></div>
+          <div class="hold-row"><span class="co">ASML</span><div class="barbg"><div class="barfill" style="width:39%"></div></div><span class="pct">3,5 %</span></div>
+          <div class="hold-row"><span class="co">Meta Platforms</span><div class="barbg"><div class="barfill" style="width:33%"></div></div><span class="pct">3,0 %</span></div>
+        </div>
+
+        <!-- RELATED NEWS -->
+        <div class="sec-row">
+          <h2 class="sec"><span class="dot"></span>L'actualité de la thématique</h2>
+          <a href="agefi-fundscreener.html" class="more">Tous les articles Fonds →</a>
+        </div>
+        <div class="news">
+          <a href="#"><span class="pill">Fonds</span><h4>IA : la collecte des fonds thématiques bat un record au S1 2026<span style="color:var(--premium);font-weight:700;"> Ⓐ</span></h4><div class="date">28/06/2026 · L'AGEFI</div></a>
+          <a href="#"><span class="pill">Décryptage</span><h4>Faut-il préférer un ETF IA passif à un fonds géré activement ?</h4><div class="date">21/06/2026 · L'AGEFI</div></a>
+          <a href="#"><span class="pill">Asset management</span><h4>Les gérants élargissent l'IA au-delà des « 7 magnifiques »</h4><div class="date">14/06/2026 · L'AGEFI</div></a>
+          <a href="#"><span class="pill">ESG</span><h4>IA et empreinte carbone des data centers : le nouveau dilemme ISR</h4><div class="date">06/06/2026 · L'AGEFI</div></a>
+        </div>
+
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside>
+        <div class="fs-widget">
+          <div class="pp">Powered by Fundscreener</div>
+          <h3>Comparez ces fonds</h3>
+          <p>Frais, performance, volatilité, SRI et notations ESG côte à côte. Gratuit, sans inscription.</p>
+          <a class="btn" href="https://www.fundscreener.app" target="_blank">Ouvrir le comparateur →</a>
+        </div>
+
+        <div class="box">
+          <h3>Top 5 perf. YTD</h3>
+          <div class="related">
+            <a href="#" onclick="goFS()"><span>IAM Artificial Intelligence M</span><span class="p">+36,50 %</span></a>
+            <a href="#" onclick="goFS()"><span>CPR Invest Artificial Intlgc A</span><span class="p">+34,63 %</span></a>
+            <a href="#" onclick="goFS()"><span>Allianz Global Artfcl Intlgc AT</span><span class="p">+32,89 %</span></a>
+            <a href="#" onclick="goFS()"><span>Invesco Artificial Intllgnc A</span><span class="p">+29,79 %</span></a>
+            <a href="#" onclick="goFS()"><span>Echiquier Artificial Intel. B</span><span class="p">+29,60 %</span></a>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>Thématiques liées</h3>
+          <div class="related">
+            <a href="#" onclick="goFS()"><span>🔐 Cybersécurité</span><span class="p">+24,8 %</span></a>
+            <a href="#" onclick="goFS()"><span>🤖 Robotique</span><span class="p">+18,9 %</span></a>
+            <a href="agefi-fundscreener-ia-semi-conducteurs.html"><span>💾 Semi-conducteurs</span><span class="p">+33,8 %</span></a>
+            <a href="#" onclick="goFS()"><span>🌐 Digital &amp; cloud</span><span class="p">+21,0 %</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site">
+    <div class="cols">
+      <div><h4>Thématiques Fundscreener</h4>
+        <a href="#" onclick="goFS()">Intelligence artificielle</a><a href="#" onclick="goFS()">Défense &amp; sécurité</a><a href="#" onclick="goFS()">Transition énergétique</a><a href="#" onclick="goFS()">Or &amp; métaux</a></div>
+      <div><h4>Nos sites</h4>
+        <a href="#">L'AGEFI</a><a href="#">L'AGEFI Asset Management</a><a href="#">L'AGEFI Patrimoine</a><a href="#">L'AGEFI Private Equity</a></div>
+      <div><h4>L'AGEFI</h4>
+        <a href="#">Événements</a><a href="#">Prix &amp; classements</a><a href="#">La rédaction</a><a href="#">Podcasts</a></div>
+      <div><h4>Abonnement</h4>
+        <a href="#">Abonnez-vous</a><a href="#">Aide</a><a href="https://www.fundscreener.app" target="_blank">Découvrir Fundscreener</a></div>
+    </div>
+    <div class="copyright">© 2026 L'AGEFI — Tous droits réservés · Thématiques Fonds en partenariat avec <b>Fundscreener</b></div>
+  </footer>
+</div>
+
+<script>
+  // name, catégorie, SRI, UCITS(y/n/-), PEA(y/n/-), AUM label, AUM valeur(M€), devise, YTD %
+  const funds = [
+    ['AXAWF – Artificial Intllgnc A CapEUR H','Technology Sector Equity',5,'y','-','34 M€',34,'EUR',24.59],
+    ['Allianz Global Artfcl Intlgc AT EUR','Technology Sector Equity',5,'y','n','8,0 Md€',8000,'EUR',32.89],
+    ['Arkéa Focus – Artificial Intelligence P','Technology Sector Equity',3,'n','n','107 M€',107,'EUR',19.57],
+    ['CPR Invest Artificial Intlgc A','Technology Sector Equity',5,'y','n','329 M€',329,'EUR',34.63],
+    ['DPAM L Equities Artfcl Intlgc B EUR Acc','Technology Sector Equity',4,'y','-','394 M€',394,'EUR',29.29],
+    ['DWS Artificial Intelligence ND','Technology Sector Equity',5,'y','n','627 M€',627,'EUR',19.66],
+    ['Echiquier Artificial Intelligence B EUR','Technology Sector Equity',6,'y','n','1,2 Md€',1200,'EUR',29.60],
+    ['IAM Artificial Intelligence M','Technology Sector Equity',4,'y','n','159 M€',159,'EUR',36.50],
+    ['Invesco Artificial Intllgnc A Acc EUR','Technology Sector Equity',4,'y','-','592 M€',592,'EUR',29.79],
+    ['Landseer Glb Artfcll Intlgc I2 EURUnHAcc','Technology Sector Equity',4,'y','-','1,4 Md€',1400,'EUR',18.08],
+    ['Oddo BHF Artificial Intellig CI-EUR','Technology Sector Equity',5,'y','n','1,0 Md€',1000,'EUR',15.98]
+  ];
+  let sortCol='name', sortDir=1;
+  function fmtPct(v){return (v>0?'+':'')+v.toFixed(2).replace('.',',')+' %';}
+  function chk(s){
+    if(s==='y')return '<span class="chk yes">✓</span>';
+    if(s==='n')return '<span class="chk no">✕</span>';
+    return '<span class="chk neu">–</span>';
+  }
+  function keyOf(f){ return sortCol==='name'?f[0]:sortCol==='sri'?f[2]:sortCol==='aum'?f[6]:f[8]; }
+  function renderTable(){
+    const sorted=[...funds].sort((a,b)=>{
+      const x=keyOf(a),y=keyOf(b);
+      return (typeof x==='string') ? x.localeCompare(y)*sortDir : (x-y)*sortDir;
+    });
+    document.getElementById('ftbody').innerHTML=sorted.map(f=>`
+      <tr onclick="goFS()">
+        <td class="fname"><div class="n">${f[0]}</div><div class="h">${f[1]}</div></td>
+        <td><span class="sri">${f[2]}</span></td>
+        <td>${chk(f[3])}</td>
+        <td>${chk(f[4])}</td>
+        <td>${f[5]}</td>
+        <td>${f[7]}</td>
+        <td class="perfc up">${fmtPct(f[8])}</td>
+      </tr>`).join('');
+  }
+  function sortT(col){ if(col===sortCol)sortDir*=-1; else{sortCol=col;sortDir=(col==='name')?1:-1;} renderTable(); }
+  function goFS(e){if(e&&e.preventDefault)e.preventDefault();window.open('https://www.fundscreener.app','_blank');}
+  renderTable();
+</script>
+</body>
+</html>
